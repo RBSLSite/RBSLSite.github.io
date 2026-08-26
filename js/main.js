@@ -12,10 +12,26 @@ function applyLang(lang) {
 
 function renderLists(lang) {
   var en = lang === "en";
-
-
+  renderPubs("sci-pubs", typeof PUBLICATIONS_SCI !== "undefined" ? PUBLICATIONS_SCI : null, en);
+  renderPubs("kci-pubs", typeof PUBLICATIONS_KCI !== "undefined" ? PUBLICATIONS_KCI : null, en);
 }
 
+function renderPubs(id, list, en) {
+  var box = document.getElementById(id);
+  if (!box || !list) return;
+  box.innerHTML = list.map(function (p) {
+    var title = p.link
+      ? '<a href="' + p.link + '" target="_blank" rel="noopener">' + p.title + "</a>"
+      : p.title;
+    var meta = p.authors + ", <em>" + p.journal + "</em>" + (p.volpage ? ", " + p.volpage : "") + ".";
+    var tags = '<span class="tag">' + p.type + "</span>";
+    if (p.accepted) tags += '<span class="tag">' + (en ? "Accepted" : "게재확정") + "</span>";
+    return '<div class="pub-item">' +
+      '<div class="year">' + p.year + "</div>" +
+      "<div><h3>" + title + "</h3>" +
+      '<div class="meta">' + meta + "</div>" + tags + "</div></div>";
+  }).join("");
+}
 
 document.addEventListener("DOMContentLoaded", function () {
   var btn = document.querySelector(".menu-btn");
