@@ -35,23 +35,11 @@ document.addEventListener("DOMContentLoaded", function () {
   applyLang(currentLang());
 });
 
-/* 스크롤 시 요소가 부드럽게 나타나는 효과 (섹션별 시차 적용) */
+/* 스크롤 시 콘텐츠가 파트 단위로 한 번에 나타나는 효과 */
 document.addEventListener("DOMContentLoaded", function () {
-  var targets = document.querySelectorAll(
-    "section.block .sec-head, section.block .card, section.block .member-card, " +
-    ".prof-layout > div, section.block > .wrap > p"
-  );
+  var targets = document.querySelectorAll("section.block > .wrap");
   if (!targets.length) return;
-
-  /* 같은 섹션 안에서는 순서대로 살짝 늦게 나타나도록 */
-  var counters = new Map();
-  targets.forEach(function (el) {
-    var sec = el.closest("section") || document.body;
-    var n = counters.get(sec) || 0;
-    counters.set(sec, n + 1);
-    el.classList.add("reveal");
-    el.style.transitionDelay = Math.min(n * 80, 320) + "ms";
-  });
+  targets.forEach(function (el) { el.classList.add("reveal"); });
 
   if (!("IntersectionObserver" in window)) {
     targets.forEach(function (el) { el.classList.add("visible"); });
@@ -61,6 +49,6 @@ document.addEventListener("DOMContentLoaded", function () {
     entries.forEach(function (e) {
       if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
   targets.forEach(function (el) { io.observe(el); });
 });
