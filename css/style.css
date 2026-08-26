@@ -280,9 +280,17 @@ body { animation: pageIn .45s ease both; }
 }
 
 /* ---------- 홈 바로가기 카드 & 연구분야 4열 ---------- */
-a.card.quick { display: block; transition: border-color .2s, transform .2s; }
-a.card.quick:hover { border-color: var(--navy); transform: translateY(-3px); }
+a.card.quick {
+  display: block; transition: border-color .2s, transform .2s;
+  background: linear-gradient(135deg, #eaf0f7 0%, #f7f9fc 45%, #ffffff 100%);
+  border-color: #d8e1ec;
+}
+a.card.quick:hover {
+  border-color: var(--navy); transform: translateY(-3px);
+  background: linear-gradient(135deg, #e0e9f4 0%, #f2f6fb 45%, #ffffff 100%);
+}
 a.card.quick h3 { margin-top: 2px; }
+a.card.quick .num { color: var(--navy); opacity: .65; }
 
 .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .area-card { background: var(--white); border: 1px solid var(--gray-150); padding: 0 0 20px; }
